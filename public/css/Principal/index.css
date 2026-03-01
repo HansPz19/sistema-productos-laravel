@@ -1,0 +1,179 @@
+/* Define un contenedor con diseño en cuadrícula de 5x5 y espacios entre elementos */
+.parent {
+    display: flex;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden; /* Eliminar scroll */
+}
+
+
+/* Estilos generales del cuerpo de la página */
+body {
+    margin: 0;                             /* Elimina margen predeterminado */
+    font-family: Arial, sans-serif;        /* Fuente del texto */
+    display: flex;                         /* Distribuye elementos horizontalmente */
+}
+.main-content {
+  margin-left: 195px; /* Igual al ancho del sidebar */
+  padding: 20px;
+  min-height: 98vh;
+}
+
+/* Sidebar en estado expandido */
+.sidebar {
+  position: fixed;  /* Fijo en la pantalla */
+  top: 0;
+  left: 0;
+  height: 100vh;    /* Toda la altura */
+  width: 230px;     /* Ancho fijo */
+  z-index: 1000;    /* Encima del contenido */
+  overflow-y: auto; /* Si hay menú largo, permita scroll */
+  background-color: #272727;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  transition: width 0.3s ease;
+}
+
+
+
+
+/* Botón para alternar la visibilidad del sidebar */
+.sidebar .toggle-btn {
+    background: none;                      /* Sin fondo */
+    border: none;                          /* Sin borde */
+   
+    font-size: 20px;                       /* Tamaño del icono */
+    padding: 20px;                         /* Espaciado interno */
+    cursor: pointer;                       /* Cursor en forma de mano */
+    width: 100%;                           /* Ocupa todo el ancho del sidebar */
+    text-align: left;                      /* Alineación del icono a la izquierda */
+}
+
+/* Lista de elementos del menú (sin viñetas ni márgenes) */
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Cada elemento del menú: ícono + texto */
+.menu li {
+    padding: 15px;                         /* Espaciado interior */
+    display: flex;                         /* Ícono y texto alineados horizontalmente */
+    align-items: center;                   /* Centrado vertical */
+    cursor: pointer;                       /* Cursor de mano al pasar encima */
+    margin: 5px 5px; /* 5px arriba y abajo, 0 a los lados */
+    
+   
+  
+   
+    
+}
+
+/* Color del texto de las opciones */
+.menu-link {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    
+}
+/* Estilo del enlace activo (actualmente seleccionado) */
+.menu li.active {
+    background-color: rgb(253, 253, 253);
+    font-weight: bold;
+    border-radius: 15px;
+     /*Sombras de las opciones*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* sombra suave debajo */
+   height: 36px;/*tamaño del boton blanco se le coloca tamaño para manipular anaranjado*/
+     display: flex;
+    align-items: center;   /* centra vertical */
+    justify-content: center; /* centra horizontal */
+    
+  
+}
+/*Color del texto cuando esta activo*/
+.menu li.active .menu-link { 
+    color: rgb(7, 7, 7);
+}
+
+.menu li.active .menu-link i {
+  color: white; /* El color del ícono */
+  background-color: rgb(230, 105, 3); /* Fondo anaranjado */
+  border-radius: 9px; /* Bordes redondeados */
+  padding: 12px; /* Espacio interior para que el fondo sea visible */
+  display: inline-block; /* Para que se apliquen padding y background */
+transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave */
+
+
+}
+.fa-carrot{
+    margin-left: 1px;
+}
+
+
+
+.menu-text{
+    size: 50px;
+}
+.menu-link i {
+    width: 30px;       /* Fuerza a que todos los íconos ocupen el mismo espacio horizontal */
+    text-align: center;
+}
+.menu-link .text {
+    margin-left: 30px; /* Espacio entre ícono y texto */
+     font-size: 18px; /* tamaño del texto del las opciones */
+    
+}
+
+
+/* Efecto al pasar el mouse sobre un elemento del menú */
+.menu li:hover {
+    background-color: #adadad31;             /* Fondo más claro al hacer hover */
+    border-radius: 15px;
+}
+i {
+    font-size: 30px;                       /* Tamaño del ícono */
+    color: rgb(255, 255, 255);                          /* Color del ícono */
+    
+    
+    
+}
+
+
+
+/* Sidebar Reducir */
+.sidebar.collapsed .text {
+    display: none;                         /* Solo se ven los íconos */
+}
+
+/* Contenido principal (a la derecha del sidebar) */
+.main-content {
+    flex: 1;
+    padding: 1px 60px 10px 60px;
+    transition: margin-left 0.3s ease;
+    /* margin-top eliminado */
+}
+/* Sidebar en estado colapsado (minimizado) Tamaño*/
+.sidebar.collapsed {
+    width: 74px;                           /* Ancho reducido solo para mostrar íconos */
+}
+
+/*Cuando el sidbar esta colapsado expande content*/
+.main-content.expand{
+    margin-left: 60px;
+}
+
+/* ANIMACIÓN DEL CONTENIDO INTERNO */
+.main-content .content-wrapper {
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.3s ease;
+}
+
+/* Cuando se está expandiendo o colapsando */
+.main-content.animating .content-wrapper {
+    opacity: 0;
+    transform: translateX(10px); /* Puedes ajustar este valor */
+}
+

@@ -1,0 +1,359 @@
+.Container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Máximo 4 por fila */
+    gap: 20px; /* Espacio entre cuadros */
+    padding: 20px;
+}
+
+.Cuadro {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.Cuadro:hover {
+    transform: scale(1.05);
+}
+
+.Cuadro img {
+    width: 100%;
+    height: 150px; /* Puedes ajustar */
+    object-fit: cover; /* Para que la imagen se recorte y no se deforme */
+    border-radius: 8px;
+  
+}
+
+.Cuadro h3 {
+    font-size: 18px;
+    margin: 10px 0 5px;
+    
+}
+
+.Cuadro p {
+    font-size: 14px;
+    color: #555;
+}
+
+/*Agregar platillo*/
+
+.agregarPlatillo {
+    position: fixed;
+    bottom: 25px;           /* distancia desde abajo */
+    left: 50%;              /* centrado horizontal */
+    transform: translateX(-50%);
+    
+    width: 220px;
+    height: 60px;
+
+    background: #d8d8d86e;
+    color: white;
+    border-radius: 40px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    cursor: pointer;
+    z-index: 999;           /* encima de los platillos */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.agregarPlatillo:hover {
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+}
+
+.agregarPlatillo h3 {
+    font-size: 18px;
+    margin: 10px 0 5px;
+}
+.agregarPlatillo p {
+    font-size: 14px;
+    color: #555;
+}
+.fa-hamburger {
+  color: rgb(121, 121, 121);   /* opcional, para cambiar color */
+
+}
+.fa-plus {
+  color: rgb(121, 121, 121);   /* opcional, para cambiar color */
+
+}
+
+.panelPlatillo{
+    position: fixed;
+    right: -350px;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    background-color: #ececec;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+        max-height: 95vh;   /* 60% del alto de la pantalla */
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+}
+/* Escroll */
+.panelPlatillo::-webkit-scrollbar {
+    width: 6px;
+}
+.panel::-webkit-scrollbar-track {
+    background: transparent;   /* fondo invisible */
+}
+.panelPlatillo::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2); /* barra suave */
+    border-radius: 10px;
+}
+.panelPlatillo::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(241, 100, 6, 0.4);
+}
+/* Escroll */
+
+/* Panel visible */
+.panelPlatillo.activo {
+    right: 0;
+}
+
+.panelPlatillo input,
+.panelPlatillo textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+}
+
+.panelPlatillo button {
+    width: 100%;
+    padding: 10px;
+    background: #f09c01;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.panelPlatillo button:hover {
+    transform: scale(1.01);
+}
+
+/* Botón cerrar */
+.cerrar {
+    font-size: 24px;
+    cursor: pointer;
+    float: right;
+}
+/* Estilos para la sección de subir imagen */
+/* Tu contenedor base con un pequeño ajuste */
+.upload-platillo {
+    position: relative;
+    width: 320px;
+    height: 200px;
+    border: 2px dashed #f07a04;
+    border-radius: 15px;
+    background-color: #fff8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.3s ease;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* LA MAGIA: Esto controla que la imagen no se desborde ni se deforme */
+.preview-platillo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para que llene el espacio perfectamente */
+    object-position: center; /* Centra la foto */
+    display: none; /* Se activa desde JS */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+
+
+
+
+.upload-platillo input {
+    display: none;
+}
+
+/* TEXTO */
+.upload-label {
+    position: absolute;
+    text-align: center;
+    color: #e25a0b;
+    transition: opacity 0.3s ease;
+}
+
+/* Cuando tenga imagen */
+.upload-platillo.con-imagen .upload-label {
+    opacity: 0;
+    pointer-events: none;
+    width: 320px;
+    height: 200px;
+}
+
+/* IMAGEN */
+.preview-platillo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    cursor: pointer; /* indica que se puede hacer clic */
+}
+
+.platilloCard {
+    width: 200px;
+    height: 200px;  /* tamaño fijo */
+    padding: 12px;
+    border-radius: 10px;
+    background: #f8f8f8;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    overflow: hidden; /* evita que el contenido la agrande */
+}
+.platilloCard h3,
+.platilloCard p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    
+    -webkit-box-orient: vertical;
+}
+.listaPlatillos {
+    display: grid;
+    grid-template-columns: repeat(4, 200px); /* 4 por fila */
+    gap: 20px;
+    justify-content: start; /* alinea desde la izquierda */
+     padding-bottom: 120px;
+}
+.platilloCard:hover {
+    transform: scale(1.05);
+}
+
+/* Tabla mostrar Productos Eliminar */
+#tablaMostrar {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Encabezados */
+#tablaMostrar thead {
+    background-color: #505050;
+    color: #fdfdfd;
+}
+
+#tablaMostrar th {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Celdas */
+#tablaMostrar td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+/* Hover filas */
+#tablaMostrar tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Botón eliminar */
+#tablaMostrar button {
+    background-color: #6b6b6b;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#tablaMostrar button:hover {
+    background-color: #d12121;
+}
+
+    .form-group {
+    margin-bottom: 20px;
+}
+
+
+
+
+
+/* El contenedor principal */
+.upload-platillo {
+    width: 250px;
+    height: 250px;
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+/* El label debe ocupar el 100% para que todo sea clicable */
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* La imagen de vista previa */
+.preview-platillo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Para que la imagen no se deforme */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+}
+
+/* Cuando se carga la imagen, ocultamos el texto de fondo */
+.con-imagen .instrucciones-upload {
+    display: none;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .listaPlatillos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .listaPlatillos {
+        grid-template-columns: 1fr;
+    }
+}

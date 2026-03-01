@@ -1,0 +1,199 @@
+/* Estilo general del cuerpo de la página */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Título principal */
+h2 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Contenedor principal de los formularios */
+.table-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los formularios bajen en pantallas pequeñas */
+    justify-content: center; /* Centra horizontalmente */
+    gap: 30px; /* Espacio entre formularios */
+}
+
+/* Estilo base para cada formulario */
+.formulario-producto,
+.formulario-inventario {
+    flex: 1 1 300px; /* Crecen hasta 1/3 del contenedor pero mínimo 300px */
+    max-width: 600px; /* Máximo ancho */
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Cada bloque del formulario */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Etiquetas de los campos */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* Campos de texto, archivo e inputs en general */
+.form-control,
+.form-control-file,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+/* Foco en los campos */
+.form-control:focus,
+.form-group select:focus,
+textarea:focus {
+    border-color: #ff9800;
+    background-color: #fff8e1;
+    outline: none;
+}
+
+/* Botón principal */
+.btnIngresar {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btnIngresar:hover {
+    background-color: #fb8c00;
+    transform: scale(1.05);
+}
+
+/* Contenedor de los botones de navegación */
+.btn_div {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Botón de volver gris */
+.btn_div .btnIngresar {
+    background-color: #9e9e9e;
+}
+
+.btn_div .btnIngresar:hover {
+    background-color: #757575;
+}
+
+/* Vista previa de la imagen */
+#vista-previa {
+    max-width: 100%;
+    border: 1px solid #ccc;
+    padding: 5px;
+    display: none;
+}
+
+/* Contenedor general */
+.formulario-inventario {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* Título */
+.formulario-inventario h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+/* Tabla mostrar */
+#tablaMostrar {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Encabezados */
+#tablaMostrar thead {
+    background-color: #505050;
+    color: #fdfdfd;
+}
+
+#tablaMostrar th {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Celdas */
+#tablaMostrar td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+/* Hover filas */
+#tablaMostrar tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Botón eliminar */
+#tablaMostrar button {
+    background-color: #6b6b6b;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#tablaMostrar button:hover {
+    background-color: #d12121;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    #tablaMostrar th,
+    #tablaMostrar td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+
+
+
+
+
+/* Responsive: en pantallas pequeñas los formularios bajan a columna */
+@media (max-width: 768px) {
+    .table-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}

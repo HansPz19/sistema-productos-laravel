@@ -1,0 +1,252 @@
+/* Estilos generales del cuerpo de la página */
+body {
+  font-family: 'Segoe UI', sans-serif;   /* Fuente elegante y moderna */
+background-color: #ffffff;
+  margin: 0;                             /* Elimina el margen por defecto */
+  padding: 0;                            /* Elimina el padding por defecto */
+}
+
+.btnIngresar {
+    background-color: #fb8a00b7; 
+    width: 100px;
+    height: 60px;
+    border: none; /* Elimina el borde negro */
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+     cursor: pointer; /* Cambia el cursor al pasar encima */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transición suave */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    font-size: 14px;
+    
+}
+
+.btnIngresar:hover {
+    background-color: #fb8c00; /* Un naranja un poco más oscuro */
+    transform: scale(1.05); /* Aumenta ligeramente el tamaño al hacer hover */
+}
+/*Botones de acciones de la tabla*/
+.botones {
+  display: flex;
+  gap: 10px; /* espacio entre botones */
+  align-items: center; /* centra los iconos verticalmente */
+}
+
+.btnEditar, .btnEliminar {
+  color: white; /* color del icono */
+  padding: 8px 12px; /* espacio dentro del botón */
+  border-radius: 5px; /* bordes redondeados */
+  text-decoration: none; /* quita subrayado del link */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnEditar {
+  background-color: rgb(55, 91, 170);
+}
+.btnEditar:hover {
+  background-color: #064199; /* Un naranja un poco más oscuro */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+  cursor: pointer; /* Cambia el cursor al pasar encima */
+}
+.btnEliminar {
+  background-color: rgb(119, 119, 119);
+}
+.btnEliminar:hover {
+  background-color: #bb1728; /* Un rojo más oscuro */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+  cursor: pointer; /* Cambia el cursor al pasar encima */
+}
+
+
+
+
+/*Contendor de la tabla*/
+.table-container {
+  width: 100%;   /* ancho fijo */
+  display: flex;
+ justify-content: center;
+ margin-top: -60px;
+ 
+
+}
+
+.table-container table {
+  width: 100%;     /* ocupe el ancho del contenedor */
+  
+ 
+  
+
+}
+
+/* Estilos generales de la tabla */
+table {
+ 
+
+  background-color: #f8f8f8;            /* Fondo blanco para la tabla */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+  border-radius: 6px;                  /* Bordes redondeados */
+  overflow: hidden;                     /* Oculta cualquier contenido que se desborde */
+  border-collapse: collapse;            /* Elimina los espacios entre bordes de celdas */
+
+}
+
+/* Estilos para el encabezado de la tabla con clase .dataTable */
+table.dataTable thead {
+  background-color: #2c2c2c;            /* Fondo gris oscuro */
+  color: #ffffff;                       /* Texto blanco */
+  text-transform: uppercase;            /* Texto en mayúsculas */
+  font-size: 14px;                      /* Tamaño de fuente del encabezado */
+  letter-spacing: 1px;                  /* Espaciado entre letras */
+}
+
+/* Estilos para las celdas del encabezado y del cuerpo */
+table th{
+    background-color: #1d1d1d;
+    color: white;
+}
+table th,
+table td {
+  padding: 25px 65px;                   /* Espaciado interno horizontal y vertical */
+  text-align: left;                     /* Alineación del texto a la izquierda */
+  border-bottom: 1px solid #e0e0e0;     /* Línea separadora entre filas */
+  font-size: 16px;                      /* Tamaño del texto en celdas */
+  align-items: center;
+  justify-content: center;
+  
+}
+
+/* Efecto hover al pasar el mouse sobre las filas del cuerpo de la tabla */
+table tbody tr:hover {
+  background-color: #a9adb150;
+  transition: background-color 0.3s ease; /* Transición suave de color */
+}
+
+/* Elimina la línea inferior de la última fila */
+table tbody tr:last-child td {
+  border-bottom: none;                  /* Sin borde en la última fila */
+}
+
+/*Estilo de la tabla de la paginación*/
+
+
+/* Input de búsqueda */
+.dataTables_filter input {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 18px;
+    width: 400px;
+    margin-bottom: 10px;
+    height: 40px; /* Altura del input */
+    margin-left: 10px
+    
+}
+.dataTables_filter label{
+  margin-left: 150px;
+}
+.dataTables_filter:hover input {
+    border-color: #ff9900; /* Solo la orilla naranja */
+    background-color: white; /* El fondo queda normal (opcional) */
+    outline: none; /* Sin bordes externos feos */
+}
+.dataTables_info {
+  margin-top: 5px;
+}
+
+
+
+/* Contenedor de los botones de paginación */
+.dataTables_paginate {
+    text-align: right; /* Alinea todo el bloque de botones a la derecha */
+    margin-top: 10px; /* Espacio superior para separar los botones del contenido */
+     cursor: pointer; /* Cambia el cursor al pasar encima */
+     margin-bottom: 25px;
+}
+
+/* Estilo para cada botón individual de paginación */
+.dataTables_paginate .paginate_button {
+   background-color: #bbb2a4; /* Un naranja un poco más oscuro */
+    color: white !important; /* Texto blanco y forzado para evitar que DataTables lo sobreescriba */
+    border: none; /* Sin borde */
+    border-radius: 4px; /* Bordes redondeados */
+    padding: 10px 50px; /* Espaciado interno para agrandar los botones */
+    margin: 2px; /* Espacio entre botones para que no se peguen */
+    font-size: 14px; /* Tamaño de fuente */
+    /* No se usa margin-left para evitar separación individual hacia la derecha */
+}
+/* Hover de botones */
+.dataTables_paginate .paginate_button:hover {
+    background-color: #fb8c00; /* Un naranja un poco más oscuro */
+}
+
+/* Botón activo */
+.dataTables_paginate .paginate_button.current {
+    background-color: #343a40 !important;
+    color: white !important;
+}
+
+/*===Botones de importe==*/
+/* Botones DataTable */
+.dt-button {
+  border-radius: 6px;       /* Bordes redondeados */
+  font-size: 14px;          /* Tamaño del texto */
+  padding: 8px 16px;        /* Relleno interno */
+  font-weight: bold;        /* Texto en negrita */
+  margin-right: 5px;        /* Espaciado entre botones */
+  border: none;             /* Sin borde */
+  transition: all 0.3s ease; /* Animación suave */
+  margin-bottom: -30px;
+ 
+  
+}
+
+
+
+
+
+div.dt-buttons {
+  margin-left: 1100px; /* Mueve todo el grupo de botones */
+  display: flex;
+  
+}
+
+/* Estilo para el botón copiar */
+.btn.btn-secondary {
+  background-color: #727272;
+  color: white;
+   cursor: pointer; /* Cambia el cursor al pasar encima */
+   
+}
+.btn.btn-secondary:hover {
+ background-color: #fb8c00; /* Un naranja un poco más oscuro */
+  cursor: pointer; /* Cambia el cursor al pasar encima */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+  
+}
+
+/* Estilo para el botón Excel */
+.btn.btn-success {
+   background-color: #6c757d;
+   color: rgb(255, 255, 255);
+    cursor: pointer; /* Cambia el cursor al pasar encima */
+    
+}
+.btn.btn-success:hover {
+  background-color: #218838;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+}
+
+/* Estilo para el botón PDF */
+.btn.btn-danger {
+  background-color: #6c757d;
+  color: white;
+  
+}
+.btn.btn-danger:hover {
+  background-color: #dc3545;
+   cursor: pointer; /* Cambia el cursor al pasar encima */
+   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.295); /* Sombra suave para dar profundidad */
+}
+
