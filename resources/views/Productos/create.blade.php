@@ -29,7 +29,7 @@
                 @endforeach
                     
                     
-                    <!-- Puedes cargar dinámicamente categorías desde base de datos también -->
+                    
                 </select>
             </div>
 
@@ -43,7 +43,7 @@
                 <input type="file" name="imagen" id="imagen" class="form-control-file" accept="image/*" required onchange="mostrarVistaPrevia(event)">
             </div>
 
-            <!-- Contenedor donde se mostrará la vista previa -->
+            <!-- Vista previa -->
             <div class="form-group mt-3">
                 <label>Vista previa:</label>
                 <img id="vista-previa" src="#" alt="Vista previa de la imagen" style="max-width: 300px; display: none; border: 1px solid #ccc; padding: 5px;">
